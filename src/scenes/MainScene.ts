@@ -68,6 +68,7 @@ import { EndingBook, TOTAL_ENDINGS } from "../game/Endings";
 import { EndingTracker } from "../game/EndingTracker";
 import { EndingDirector, EndingResult } from "../game/EndingDirector";
 import { installAndroid } from "../native/Android";
+import { AboutPanel } from "../ui/AboutPanel";
 import { flatMaterial } from "../utils/materials";
 import type { Spot } from "../game/PrankGuide";
 
@@ -708,7 +709,9 @@ export async function createMainScene(
     g.z = z + (dz / dist) * PERSON_RADIUS;
   }
 
-  installAndroid(flow, goose, tasks);
+  const about = new AboutPanel();
+  menus.onAbout = () => about.show();
+  installAndroid(flow, goose, tasks, (update) => about.offer(update));
 
   // The page was reloaded to start a chapter ("Next: Tuesday", "Restart chapter"): straight into it.
   const storyStart = takeStoryStart();

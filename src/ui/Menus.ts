@@ -50,6 +50,7 @@ export class Menus {
   onStory: () => void = () => {}; // Story / Continue
   onChapters: () => void = () => {};
   onSettings: () => void = () => {};
+  onAbout: () => void = () => {};
   // The Restart button. Free roam starts over on the main menu; the story starts the chapter again (set by the scene).
   onRestart: () => void = () => window.location.reload();
 
@@ -69,6 +70,7 @@ export class Menus {
         <button data-action="wardrobe" class="secondary">Wardrobe</button>
         <button data-action="howto" class="secondary">How to play</button>
         <button data-action="settings" class="secondary">Settings</button>
+        <button data-action="about" class="secondary">About</button>
         <button data-action="sound" class="secondary"></button>
         <button data-action="fullscreen" class="secondary"></button>
       </div>
@@ -258,6 +260,9 @@ export class Menus {
         break;
       case "chapters":
         this.onChapters();
+        break;
+      case "about":
+        this.onAbout();
         break;
       case "settings":
         this.onSettings();

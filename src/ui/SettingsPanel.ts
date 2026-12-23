@@ -31,6 +31,7 @@ export class SettingsPanel {
           ${toggle("invertY", "Invert looking up and down")}
           ${toggle("vibration", "Vibration")}
           ${toggle("shake", "Camera shake")}
+          ${toggle("updates", "Look for updates")}
           <div class="settings-buttons">
             <button type="button" class="secondary" data-action="defaults">Reset settings</button>
             <button type="button" class="secondary danger" data-action="erase">Erase all progress</button>
@@ -45,7 +46,7 @@ export class SettingsPanel {
       const input = event.target as HTMLInputElement;
       const id = input.dataset.setting;
       if (id === "music" || id === "effects" || id === "look") settings.set(id, Number(input.value) / 100);
-      else if (id === "invertY" || id === "shake" || id === "vibration") settings.set(id, input.checked);
+      else if (id === "invertY" || id === "shake" || id === "vibration" || id === "updates") settings.set(id, input.checked);
       this.refresh();
     });
     this.root.addEventListener("change", (event) => {

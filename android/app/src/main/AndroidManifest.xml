@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- The game draws with OpenGL ES 3 (WebGL 2) -->
     <uses-feature android:glEsVersion="0x00030000" android:required="true" />
@@ -43,7 +42,8 @@
 
     <!-- Permissions -->
 
-    <!-- The game is completely offline: everything it needs is in the app -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- Only for updates from the GitHub releases (UpdaterPlugin): the game itself is completely offline -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.VIBRATE" />
 </manifest>

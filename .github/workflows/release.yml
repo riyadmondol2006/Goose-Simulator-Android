@@ -1,0 +1,97 @@
+# Every push to main builds the signed app and publishes it as a new GitHub release. The version counts up by itself:
+# 1.0.<number of this run>, where "1.0" comes from package.json. The app finds the update through version.json.
+#
+# Needs four repository secrets (Settings > Secrets and variables > Actions):
+#   KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+# Without them the app is only built, to see that it still works. Put [skip ci] in a commit message to skip a push.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to publish the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Pick the version
+        run: |
+          BASE=$(node -p "require('./package.json').version.split('.').slice(0, 2).join('.')")
+          echo "VERSION_NAME=$BASE.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))" >> "$GITHUB_ENV"
+
+      - name: Get the signing key
+        id: key
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::The signing secrets are missing: no release this time."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/release.keystore"
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
+
+      - run: npm ci
+      - run: npm run android
+
+      - name: Build a test version
+        if: steps.key.outputs.ready != 'yes'
+        working-directory: android
+        run: ./gradlew assembleDebug --console=plain
+
+      - name: Build the signed app
+        if: steps.key.outputs.ready == 'yes'
+        working-directory: android
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --console=plain
+
+      - name: Publish the release
+        if: steps.key.outputs.ready == 'yes'
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/release/app-release.apk out/Goose-Simulator.apk
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify out/Goose-Simulator.apk
+          LAST=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          git log --no-merges --format='- %s' ${LAST:+"$LAST"..HEAD} | head -15 > out/changes.txt
+          jq -n --argjson code "$VERSION_CODE" --arg name "$VERSION_NAME" --rawfile notes out/changes.txt \
+            --argjson size "$(stat -c %s out/Goose-Simulator.apk)" --arg sha "$(sha256sum out/Goose-Simulator.apk | cut -d' ' -f1)" \
+            '{versionCode: $code, versionName: $name, size: $size, sha256: $sha, notes: $notes}' > out/version.json
+          { echo "Download **Goose-Simulator.apk** below, open it on your phone, and allow the installation when Android asks. The app finds later versions by itself."; echo; echo "### What is new"; cat out/changes.txt; } > out/notes.md
+          gh release create "v$VERSION_NAME" out/Goose-Simulator.apk out/version.json --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Goose Simulator $VERSION_NAME for Android" --notes-file out/notes.md --latest
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"

@@ -1,9 +1,18 @@
 apply plugin: 'com.android.application'
 
-// The release key is not in git: android/keystore.properties says where it is (see README.md).
+// The version comes from the release workflow (VERSION_CODE, VERSION_NAME). A build at home is an older, unnumbered one.
+// The release key is not in git: it comes from the workflow's secrets, or at home from android/keystore.properties.
+def updateUrl = 'https://github.com/riyadmondol2006/Goose-Simulator-Android/releases/latest/download/'
 def keystoreFile = rootProject.file('keystore.properties')
 def keystore = new Properties()
 if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
+if (System.getenv('KEYSTORE_FILE')) {
+    keystore['storeFile'] = System.getenv('KEYSTORE_FILE')
+    keystore['storePassword'] = System.getenv('KEYSTORE_PASSWORD')
+    keystore['keyAlias'] = System.getenv('KEY_ALIAS')
+    keystore['keyPassword'] = System.getenv('KEY_PASSWORD')
+}
+def signed = keystore['storeFile'] != null
 
 android {
     namespace = "com.riyadmondol2006.goosesimulator"
@@ -12,8 +21,9 @@ android {
         applicationId "com.riyadmondol2006.goosesimulator"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0.0"
+        versionCode((System.getenv('VERSION_CODE') ?: '1').toInteger())
+        versionName(System.getenv('VERSION_NAME') ?: '1.0.0')
+        buildConfigField 'String', 'UPDATE_URL', "\"${updateUrl}\""
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -23,7 +33,7 @@ android {
     }
     signingConfigs {
         release {
-            if (keystoreFile.exists()) {
+            if (signed) {
                 storeFile rootProject.file(keystore['storeFile'])
                 storePassword keystore['storePassword']
                 keyAlias keystore['keyAlias']
@@ -31,9 +41,16 @@ android {
             }
         }
     }
+    buildFeatures {
+        buildConfig = true
+    }
     buildTypes {
+        debug {
+            // For trying the updater: ./gradlew assembleDebug -PupdateUrl=http://localhost:8000/
+            if (project.hasProperty('updateUrl')) buildConfigField 'String', 'UPDATE_URL', "\"${project.updateUrl}\""
+        }
         release {
-            if (keystoreFile.exists()) signingConfig signingConfigs.release
+            if (signed) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

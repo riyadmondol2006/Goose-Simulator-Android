@@ -6,14 +6,15 @@ import type { Goose } from "../entities/Goose";
 import type { GameFlow } from "../game/GameFlow";
 import type { TaskManager } from "../game/TaskManager";
 import { copySaves, keepCopies } from "./Saves";
+import { newVersion, type Update } from "./Updates";
 
-// What only the Android app does: the back button, pausing in the background, vibration and the copy of the saves.
+// What only the Android app does: the back button, pausing in the background, vibration, updates and the copy of the saves.
 // Fullscreen, landscape and keeping the screen on are in android/app/src/main (MainActivity and the manifest).
 
 // The panels that Escape closes, from the top down.
 const PANELS = ".chapters.show, .howto.show, .prankbook.show, .wardrobe.show, .endings-gallery.show";
 
-export function installAndroid(flow: GameFlow, goose: Goose, tasks: TaskManager): void {
+export function installAndroid(flow: GameFlow, goose: Goose, tasks: TaskManager, offer: (update: Update) => void): void {
   if (!Capacitor.isNativePlatform()) return; // the dev server in a desktop browser
   keepCopies();
 
@@ -22,6 +23,13 @@ export function installAndroid(flow: GameFlow, goose: Goose, tasks: TaskManager)
     flow.pause();
     copySaves();
   });
+
+  // A new version is only brought up on the main menu, never in the middle of the game.
+  if (settings.data.updates) {
+    void newVersion().then((update) => {
+      if (update && flow.state === "menu" && !document.querySelector(PANELS)) offer(update);
+    });
+  }
 
   const buzz = (play: () => Promise<void>) => {
     if (settings.data.vibration) void play().catch(() => {}); // (a tablet without a motor)

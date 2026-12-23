@@ -1,0 +1,56 @@
+/* The About page and the update in it (see AboutPanel.ts). The panel itself is styled in story.css. */
+.about-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-top b,
+.about-top span {
+  display: block;
+}
+
+.about-top b {
+  font-size: calc(var(--e) * 1.4);
+}
+
+.about .chapters-body p {
+  margin: calc(var(--e) * 0.5) 0;
+  font-size: max(14px, calc(var(--e) * 0.95));
+  line-height: 1.45;
+}
+
+.about-update {
+  margin: calc(var(--e) * 0.9) 0;
+}
+
+.about-update.news {
+  padding: calc(var(--e) * 0.8) calc(var(--e) * 1);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: calc(var(--e) * 0.6);
+}
+
+.about-update progress {
+  width: 100%;
+  height: 14px;
+  accent-color: #c99a12;
+}
+
+.about .about-notes {
+  max-height: 7.5em;
+  overflow-y: auto;
+  white-space: pre-line;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 calc(var(--e) * 1);
+  color: #fff;
+  background: #3d4d43;
+  border-radius: calc(var(--e) * 0.7);
+  font-weight: 700;
+  text-decoration: none;
+}
