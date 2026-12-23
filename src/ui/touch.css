@@ -1,0 +1,269 @@
+/* On-screen controls (see TouchControls.ts).
+   Sizes come from a few variables so each screen shape only has to change them:
+   --u  a normal button     --h  the big HONK button     --s  the small SNEAK / VOICE buttons     --g  the gap */
+.touch {
+  --u: 64px;
+  --h: 88px;
+  --s: 52px;
+  --g: 10px;
+  --edge-top: max(env(safe-area-inset-top, 0px), 8px);
+  --edge-right: max(env(safe-area-inset-right, 0px), 12px);
+  --edge-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch.show {
+  display: block;
+}
+
+/* Invisible areas that catch the fingers: left = move, right = look around. */
+.touch .zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.touch .zone.move {
+  left: 0;
+  width: 45%;
+}
+
+.touch .zone.look {
+  right: 0;
+  width: 55%;
+}
+
+.touch .stick {
+  position: absolute;
+  display: none;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 3px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.touch .stick.active {
+  display: block;
+}
+
+.touch .stick .knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+}
+
+/* ---------- Buttons ----------
+   The six buttons sit in a box in the bottom right corner (the right thumb). Landscape layout, three columns:
+     [SNEAK/VOICE] [JUMP/GRAB] [HONK/FLAP]
+   so the buttons used most are closest to the thumb, and HONK (the big one) is in the corner. */
+.touch .pad {
+  position: absolute;
+  right: var(--edge-right);
+  bottom: var(--edge-bottom);
+  width: calc(var(--h) + var(--u) + var(--s) + var(--g) * 2);
+  height: calc(var(--h) + var(--g) + var(--u));
+}
+
+.touch button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--u);
+  height: var(--u);
+  padding: 0;
+  color: #3a2a00;
+  background: rgba(255, 217, 59, 0.75);
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.06s, background 0.06s;
+}
+
+.touch button.pressed {
+  background: rgba(255, 240, 150, 0.97);
+  border-color: #fff;
+  transform: scale(0.92);
+}
+
+.touch button.honk {
+  right: 0;
+  bottom: 0;
+  width: var(--h);
+  height: var(--h);
+  font-size: 18px;
+}
+
+.touch button.flap {
+  right: calc((var(--h) - var(--u)) / 2);
+  bottom: calc(var(--h) + var(--g));
+}
+
+.touch button.jump {
+  right: calc(var(--h) + var(--g));
+  bottom: 0;
+}
+
+.touch button.grab {
+  right: calc(var(--h) + var(--g));
+  bottom: calc(var(--u) + var(--g));
+}
+
+.touch button.sneak,
+.touch button.voice {
+  right: calc(var(--h) + var(--u) + var(--g) * 2);
+  width: var(--s);
+  height: var(--s);
+  font-size: 12px;
+  letter-spacing: -0.03em;
+  color: #fff;
+  background: rgba(20, 40, 60, 0.6);
+}
+
+.touch button.sneak {
+  bottom: 0;
+}
+
+.touch button.voice {
+  bottom: calc(var(--s) + var(--g));
+}
+
+.touch button.sneak.pressed,
+.touch button.voice.pressed {
+  background: rgba(60, 100, 140, 0.85);
+}
+
+/* Sneaking is on: lit up like the "SNEAKING" tag in the HUD. */
+.touch button.sneak.active {
+  color: #d6f5ff;
+  background: rgba(40, 110, 190, 0.92);
+  border-color: #9fd8ff;
+  box-shadow: 0 0 12px rgba(120, 200, 255, 0.8);
+}
+
+/* Holding HONK: a ring grows for the time it takes to get the long honk. */
+.touch button.honk::after {
+  position: absolute;
+  inset: -3px;
+  content: "";
+  border: 4px solid #fff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.touch button.honk.pressed::after {
+  animation: touch-charge 0.45s linear forwards;
+}
+
+@keyframes touch-charge {
+  from {
+    opacity: 0.9;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 0.25;
+    transform: scale(1.18);
+  }
+}
+
+.touch button.pause {
+  top: var(--edge-top);
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-size: 18px;
+}
+
+/* ---------- Screen shapes ---------- */
+
+/* Short landscape screens (phones turned sideways). */
+@media (max-height: 460px) and (orientation: landscape) {
+  .touch {
+    --u: 60px;
+    --h: 84px;
+    --s: 52px;
+    --g: 8px;
+  }
+}
+
+/* Tablets get bigger buttons. */
+@media (min-width: 700px) and (min-height: 600px) {
+  .touch {
+    --u: 78px;
+    --h: 108px;
+    --s: 62px;
+    --g: 12px;
+    --edge-right: max(env(safe-area-inset-right, 0px), 28px);
+    --edge-bottom: max(env(safe-area-inset-bottom, 0px), 28px);
+  }
+  .touch button {
+    font-size: 15px;
+  }
+  .touch button.honk {
+    font-size: 22px;
+  }
+  .touch button.sneak,
+  .touch button.voice {
+    font-size: 13px;
+  }
+}
+
+/* Portrait phones: the box is narrow and tall, so the left thumb keeps room for the stick.
+   Two columns and a row of small buttons on top:
+     [VOICE] [SNEAK]
+     [GRAB ] [FLAP ]
+     [JUMP ] [HONK ] */
+@media (orientation: portrait) and (max-width: 760px) {
+  .touch {
+    --u: 58px;
+    --h: 82px;
+    --s: 52px;
+    --g: 8px;
+  }
+  .touch .pad {
+    width: calc(var(--h) + var(--u) + var(--g));
+    height: calc(var(--h) + var(--u) + var(--s) + var(--g) * 2);
+  }
+  .touch button.sneak,
+  .touch button.voice {
+    bottom: calc(var(--h) + var(--u) + var(--g) * 2);
+  }
+  .touch button.sneak {
+    right: 0;
+  }
+  .touch button.voice {
+    right: calc(var(--s) + var(--g));
+  }
+  /* The pause button moves to the corner: the top middle is taken by the prank chip. */
+  .touch button.pause {
+    left: auto;
+    right: max(env(safe-area-inset-right, 0px), 8px);
+    margin-left: 0;
+  }
+}

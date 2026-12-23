@@ -1,0 +1,65 @@
+/* The two small bars above people's heads (see NpcMeters.ts). */
+.npc-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 44px;
+  pointer-events: none;
+}
+
+.npc-bar {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  border-radius: 3px;
+}
+
+.npc-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+}
+
+.npc-bar.suspicion i {
+  background: #ffd93b;
+}
+
+.npc-bar.anger {
+  display: none;
+}
+
+.npc-bar.anger.show {
+  display: block;
+}
+
+.npc-bar.anger i {
+  background: #ee3b3b;
+}
+
+/* A person who is chasing the goose has a full, flashing suspicion bar. */
+.npc-meter.chasing .npc-bar.suspicion i {
+  background: #ff5a2a;
+  animation: npc-pulse 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes npc-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Smaller bars over people's heads on phones. */
+@media (max-width: 760px), (max-height: 500px) {
+  html.touch-ui .npc-meter {
+    width: 34px;
+  }
+  html.touch-ui .npc-bar {
+    height: 4px;
+  }
+}

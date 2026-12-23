@@ -1,0 +1,590 @@
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Task list (top left) ---------- */
+.hud-tasks {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  min-width: 290px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+}
+
+.hud-title {
+  margin-bottom: 6px;
+  color: #ffd93b;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.hud-district-count {
+  margin-left: 8px;
+  padding: 1px 8px;
+  color: #3a2a00;
+  background: #ffd93b;
+  border-radius: 9px;
+  font-size: 13px;
+  text-shadow: none;
+}
+
+.hud-total {
+  margin-top: 2px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.hud-tasks ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hud-tasks li {
+  padding: 2px 0;
+  font-size: 15px;
+}
+
+.hud-tasks li.done {
+  color: #7dff9a;
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
+/* ---------- Right column (top right): score, combo, clock, status tags, minimap ---------- */
+.hud-right {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  width: 280px;
+}
+
+.hud-chaos {
+  width: 100%;
+  text-align: right;
+}
+
+.hud-chaos-label {
+  color: #ffd93b;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.hud-score {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.hud-combo-label {
+  height: 22px;
+  color: #ff9a1f;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.hud-combo-track {
+  height: 8px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+}
+
+.hud-combo-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #ff9a1f, #ff3b3b);
+}
+
+/* ---------- "+50 Honk" popups, to the left of the right column ---------- */
+.hud-popups {
+  position: absolute;
+  top: 24px;
+  right: 316px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.hud-popup {
+  font-size: 18px;
+  font-weight: 700;
+  animation: hud-rise 1.7s ease-out forwards;
+}
+
+.hud-popup.big {
+  color: #7dff9a;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+@keyframes hud-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+/* ---------- Big message in the middle ---------- */
+.hud-banner {
+  position: absolute;
+  top: 28%;
+  left: 0;
+  right: 0;
+  display: none;
+  text-align: center;
+}
+
+.hud-banner.show {
+  display: block;
+  animation: hud-pop 0.45s ease-out;
+}
+
+.hud-banner-title {
+  color: #ffd93b;
+  font-size: 56px;
+  font-weight: 900;
+}
+
+.hud-banner-sub {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+@keyframes hud-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Clock (in the right column) ---------- */
+.hud-clock {
+  padding: 3px 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Status tags: sneaking, prank chain, the eye ---------- */
+.hud-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.hud-tag {
+  display: none;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.hud-tag.show {
+  display: block;
+}
+
+.hud-sneak {
+  color: #d6f5ff;
+  background: rgba(30, 70, 110, 0.7);
+  border: 1px solid rgba(150, 210, 255, 0.6);
+}
+
+.hud-chain {
+  color: #3a2a00;
+  background: #ffb347;
+  text-shadow: none;
+}
+
+.hud-chain-track {
+  height: 3px;
+  margin-top: 2px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+}
+
+.hud-chain-bar {
+  width: 100%;
+  height: 100%;
+  background: #7a3b00;
+}
+
+/* The eye is drawn with SVG: its lid opens wider the more people have noticed the goose. */
+.hud-eye {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.hud-eye-svg {
+  width: 30px;
+  height: 19px;
+  overflow: visible;
+}
+
+.hud-eye-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.15s ease-out;
+}
+
+.hud-eye-white {
+  fill: #fff;
+  stroke: #222;
+  stroke-width: 1.2;
+}
+
+.hud-eye-pupil {
+  fill: #222;
+}
+
+.hud-eye-lid {
+  display: none;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.hud-eye[data-level="closed"] .hud-eye-shape {
+  display: none;
+}
+
+.hud-eye[data-level="closed"] .hud-eye-lid {
+  display: block;
+}
+
+.hud-eye[data-level="closed"] {
+  opacity: 0.7;
+}
+
+.hud-eye[data-level="half"] .hud-eye-shape {
+  transform: scaleY(0.55);
+}
+
+.hud-eye[data-level="open"] {
+  color: #ff8a80;
+}
+
+.hud-eye[data-level="open"] .hud-eye-pupil {
+  fill: #d11a1a;
+}
+
+/* ---------- The minimap sits at the bottom of the right column ---------- */
+.hud-minimap-slot {
+  line-height: 0;
+}
+
+/* ---------- "Now entering Downtown": smaller than the prank banner ---------- */
+.hud-district {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  right: 0;
+  display: none;
+  text-align: center;
+}
+
+.hud-district.show {
+  display: block;
+  animation: hud-district 2.3s ease-out forwards;
+}
+
+.hud-district span {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.hud-district b {
+  display: block;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+@keyframes hud-district {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Narrow desktop windows: a narrower score column, so it never runs into the prank list ---------- */
+@media (max-width: 759px) {
+  html:not(.touch-ui) .hud-right {
+    width: 200px;
+  }
+  html:not(.touch-ui) .hud-popups {
+    right: 236px;
+  }
+}
+
+/* ---------- Touch screens ----------
+   html.touch-ui is set by Game.ts when a finger is the main pointer. Tablets keep the desktop HUD, only moved
+   in from the screen edges (notches). Phones (small screens) get a compact HUD, below. */
+html.touch-ui #hud {
+  z-index: 4; /* above the touch layer (z-index 3), so the prank chip and the minimap can be tapped */
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.touch-ui .hud-tasks {
+  top: max(env(safe-area-inset-top, 0px), 12px);
+  left: max(env(safe-area-inset-left, 0px), 12px);
+}
+
+html.touch-ui .hud-right {
+  top: max(env(safe-area-inset-top, 0px), 12px);
+  right: max(env(safe-area-inset-right, 0px), 12px);
+}
+
+html.touch-ui .hud-popups {
+  right: calc(max(env(safe-area-inset-right, 0px), 12px) + 296px);
+}
+
+@media (max-width: 760px), (max-height: 500px) {
+  /* The prank list is a chip: the neighborhood and its count. Tap it to open the list. */
+  html.touch-ui .hud-tasks {
+    top: max(env(safe-area-inset-top, 0px), 8px);
+    left: max(env(safe-area-inset-left, 0px), 8px);
+    max-width: min(300px, 58vw);
+    min-width: 0;
+    padding: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  html.touch-ui .hud-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 0;
+    box-sizing: border-box;
+    min-height: 44px; /* a comfortable thumb target */
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  html.touch-ui .hud-district-count {
+    margin-left: 6px;
+    font-size: 12px;
+  }
+  html.touch-ui .hud-title::after {
+    order: 1;
+    margin-left: 6px;
+    content: "\25BE"; /* small triangle pointing down */
+    font-size: 14px;
+  }
+  html.touch-ui .hud-tasks.open .hud-title::after {
+    content: "\25B4"; /* ...and up */
+  }
+  html.touch-ui .hud-total {
+    display: none;
+    order: 2;
+    flex: 0 0 100%;
+    font-size: 12px;
+  }
+  html.touch-ui .hud-tasks ul {
+    display: none;
+    padding: 0 12px 8px;
+  }
+  html.touch-ui .hud-tasks.open .hud-total {
+    display: block;
+  }
+  html.touch-ui .hud-tasks.open ul {
+    display: block;
+  }
+  html.touch-ui .hud-tasks li {
+    padding: 1px 0;
+    font-size: 12px;
+  }
+
+  /* The right column shrinks: no "CHAOS" label, a smaller score, clock and eye, a small minimap. */
+  html.touch-ui .hud-right {
+    top: max(env(safe-area-inset-top, 0px), 8px);
+    right: max(env(safe-area-inset-right, 0px), 8px);
+    gap: 4px;
+    width: 112px;
+  }
+  html.touch-ui .hud-chaos-label {
+    display: none;
+  }
+  html.touch-ui .hud-score {
+    font-size: 28px;
+  }
+  html.touch-ui .hud-combo-label {
+    height: auto;
+    min-height: 13px;
+    font-size: 12px;
+    line-height: 1.15;
+  }
+  html.touch-ui .hud-combo-track {
+    height: 6px;
+  }
+  html.touch-ui .hud-clock {
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+  html.touch-ui .hud-tag {
+    padding: 2px 6px;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+  html.touch-ui .hud-eye {
+    gap: 4px;
+    padding: 1px 6px 1px 5px;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+  html.touch-ui .hud-eye-svg {
+    width: 24px;
+    height: 15px;
+  }
+  html.touch-ui .hud-status {
+    gap: 4px;
+  }
+
+  /* Popups, banners and the district message are smaller. */
+  html.touch-ui .hud-popup {
+    font-size: 14px;
+  }
+  html.touch-ui .hud-popup.big {
+    font-size: 16px;
+  }
+  html.touch-ui .hud-popup:nth-last-child(n + 5) {
+    display: none; /* at most four at a time, so they do not pile up over the view */
+  }
+  html.touch-ui .hud-banner {
+    top: 24%;
+    padding: 0 12px;
+  }
+  html.touch-ui .hud-banner-title {
+    font-size: 34px;
+  }
+  html.touch-ui .hud-banner-sub {
+    font-size: 17px;
+  }
+  html.touch-ui .hud-district {
+    top: 14%;
+  }
+  html.touch-ui .hud-district span {
+    font-size: 12px;
+  }
+  html.touch-ui .hud-district b {
+    font-size: 22px;
+  }
+}
+
+/* Phone turned sideways: score, clock and eye sit next to the minimap, so the column is short and
+   stays clear of the buttons below it. */
+@media (max-width: 760px) and (orientation: landscape), (max-height: 500px) and (orientation: landscape) {
+  html.touch-ui .hud-right {
+    display: grid;
+    grid-template-columns: auto 112px;
+    justify-items: end;
+    align-items: start;
+    gap: 4px 8px;
+    width: auto;
+  }
+  html.touch-ui .hud-minimap-slot {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+  html.touch-ui .hud-chaos {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  html.touch-ui .hud-clock {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  html.touch-ui .hud-status {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  html.touch-ui .hud-popups {
+    top: calc(max(env(safe-area-inset-top, 0px), 8px) + 52px); /* under the pause button */
+    right: calc(max(env(safe-area-inset-right, 0px), 8px) + 240px);
+  }
+}
+
+/* Phone held upright: the pause button takes the top right corner, the column sits under it,
+   and popups are centered under the chip. */
+@media (max-width: 760px) and (orientation: portrait), (max-height: 500px) and (orientation: portrait) {
+  html.touch-ui .hud-right {
+    top: calc(max(env(safe-area-inset-top, 0px), 8px) + 56px);
+  }
+  html.touch-ui .hud-popups {
+    /* under the goal column (--guide-bottom is set by GoalPanel.ts; without guidance the first value counts) */
+    top: max(calc(max(env(safe-area-inset-top, 0px), 8px) + 56px), var(--guide-bottom, 0px));
+    right: 124px;
+    left: 8px;
+    align-items: center;
+    text-align: center;
+  }
+}

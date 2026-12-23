@@ -1,0 +1,74 @@
+/* Screen-size scaling (see Responsive.ts).
+   --ui is 1 up to a 1600 x 900 window and grows on bigger screens; every top-level panel is zoomed by it, so the HUD,
+   the guidance and the menus keep the same share of the screen on a laptop, a 1440p monitor and a 4K TV.
+   CSS zoom also multiplies the panel's own px offsets and any vw / vh lengths inside it, so lengths that must stay a
+   share of the window are divided by --ui. --ui-side keeps the HUD away from the far edges of an ultra-wide screen. */
+:root {
+  --ui: 1;
+  --ui-side: 0px;
+}
+
+html .hud-tasks,
+html .hud-right,
+html .hud-popups,
+html .hud-banner,
+html .hud-district,
+html #guide .goal,
+html #guide .coach,
+html #guide .prompt,
+html #capture-hint,
+html .menu-inner,
+html .howto-panel,
+html .prankbook-panel,
+html .wardrobe-panel,
+html .minimap-large {
+  zoom: var(--ui);
+}
+
+/* Ultra-wide: the corners move in. (Offsets inside a zoomed panel are zoomed too, hence the division.) */
+html:not(.touch-ui) .hud-tasks,
+html:not(.touch-ui) #guide .goal {
+  left: calc(16px + var(--ui-side) / var(--ui));
+}
+
+html:not(.touch-ui) .hud-right {
+  right: calc(20px + var(--ui-side) / var(--ui));
+}
+
+html:not(.touch-ui) .hud-popups {
+  right: calc(316px + var(--ui-side) / var(--ui));
+}
+
+/* Lengths that are a share of the window. --ui is only above 1 on screens of at least 1600 x 900, so smaller screens
+   (and their phone and tablet layouts) keep the rules of their own files. */
+@media (min-width: 1600px) and (min-height: 900px) {
+  html:not(.touch-ui) .coach {
+    width: clamp(250px, calc(100vw / var(--ui) - 680px), 440px);
+  }
+  html .prompt {
+    max-width: min(560px, calc(100vw / var(--ui) - 360px));
+  }
+  html .howto-panel {
+    width: min(680px, calc(96vw / var(--ui)));
+    max-height: calc(92dvh / var(--ui));
+  }
+  html .prankbook-panel {
+    width: min(640px, calc(96vw / var(--ui)));
+    max-height: calc(92dvh / var(--ui));
+  }
+  html .wardrobe-panel {
+    width: min(560px, calc(100vw / var(--ui)));
+  }
+  html .minimap-large {
+    width: calc(min(86dvh, 92vw, 720px * var(--ui)) / var(--ui));
+    height: calc(min(86dvh, 92vw, 720px * var(--ui)) / var(--ui));
+  }
+}
+
+/* A big screen standing upright (a monitor turned portrait): the wardrobe is a sheet at the bottom. */
+@media (min-width: 900px) and (min-height: 1600px) and (max-aspect-ratio: 1/1) {
+  html .wardrobe-panel {
+    width: calc(100vw / var(--ui));
+    height: calc(52dvh / var(--ui));
+  }
+}

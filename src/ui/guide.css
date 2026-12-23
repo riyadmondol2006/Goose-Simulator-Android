@@ -1,0 +1,49 @@
+/* The guidance layer (see GuideLayer.ts): the tutorial card, the goal panel, the hint bubble and the marker.
+   It never catches clicks or touches; only the buttons inside it do. On a big screen the card is at the top centre and
+   the goal panel is at the bottom left. On a phone they are stacked in one column under the prank chip. */
+#guide {
+  position: fixed;
+  inset: 0;
+  z-index: 0; /* under the HUD, so "+10 Honk" popups and speech bubbles are drawn over the card */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+#guide [hidden] {
+  display: none !important;
+}
+
+/* On a big screen the children of the stack are placed on their own. */
+.guide-stack {
+  display: contents;
+}
+
+#guide button {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Touch screens: above the touch layer (z-index 3, it is earlier in the page), below the big map and the HUD. */
+html.touch-ui #guide {
+  z-index: 3;
+}
+
+/* ---------- Phones: one column under the prank chip ---------- */
+@media (max-width: 760px), (max-height: 500px) {
+  html.touch-ui .guide-stack {
+    position: absolute;
+    top: var(--guide-top, 60px); /* set from the chip's bottom edge (GoalPanel.ts) */
+    left: max(env(safe-area-inset-left, 0px), 8px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: min(300px, calc(100vw - 136px)); /* leaves the right column (score, map) free */
+  }
+}

@@ -1,0 +1,402 @@
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  overflow-y: auto; /* short screens: the menu scrolls */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  user-select: none;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.menu.show {
+  display: flex;
+}
+
+/* The inner box has auto margins, so it is centered when it fits and scrolls from its top when it does not. */
+.menu-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: auto;
+  padding: 16px;
+}
+
+/* The wardrobe is open: the main menu gets out of the way. */
+.menu.away {
+  display: none;
+}
+
+/* The main menu sits on the slowly turning village, the others dim the game. */
+.menu.dim {
+  background: rgba(10, 20, 15, 0.6);
+}
+
+.menu.main {
+  background: linear-gradient(rgba(10, 20, 15, 0.15), rgba(10, 20, 15, 0.65));
+}
+
+.menu h1 {
+  margin: 0;
+  color: #ffd93b;
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.menu h2 {
+  margin: 0;
+  color: #ffd93b;
+  font-size: 48px;
+  font-weight: 900;
+}
+
+.menu .tagline {
+  margin: -6px 0 10px;
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.menu button {
+  min-width: 240px;
+  padding: 12px 28px;
+  color: #3a2a00;
+  background: #ffd93b;
+  border: 0;
+  border-bottom: 4px solid #c99a12;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  text-shadow: none;
+}
+
+.menu button:hover {
+  background: #ffe36b;
+}
+
+.menu button:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.menu button.secondary {
+  min-width: 240px;
+  padding: 8px 20px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-bottom-color: rgba(255, 255, 255, 0.28);
+  font-size: 17px;
+}
+
+.menu button.secondary:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* The two ways to play are big; everything else sits below them in two columns. */
+.menu button.story-button {
+  min-width: 320px;
+  padding: 12px 30px 14px;
+  font-size: 26px;
+}
+
+.menu button.story-button small {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.menu button.story-button small:empty {
+  display: none;
+}
+
+.menu button.roam-button {
+  min-width: 320px;
+  color: #17301f;
+  background: #f4f1e2;
+  border-bottom-color: #b9b49a;
+}
+
+.menu button.roam-button:hover {
+  background: #fff;
+}
+
+.menu-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(440px, 100%);
+}
+
+.menu .menu-more button.secondary {
+  min-width: 0;
+  padding: 8px 10px;
+}
+
+.menu button[hidden] {
+  display: none;
+}
+
+.menu .controls {
+  margin-top: 8px;
+  padding: 12px 22px;
+  font-size: 16px;
+  line-height: 1.7;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+}
+
+.menu .controls b {
+  display: inline-block;
+  min-width: 22px;
+  margin-right: 2px;
+  padding: 0 6px;
+  color: #3a2a00;
+  background: #fff;
+  border-radius: 5px;
+  text-shadow: none;
+}
+
+.menu .best {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.menu .footer {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* ---------- Results screen ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 36px;
+  margin: 6px 0 10px;
+  padding: 16px 28px;
+  font-size: 20px;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+}
+
+.stats span:nth-child(even) {
+  font-weight: 800;
+  text-align: right;
+}
+
+.stats .big {
+  grid-column: 1 / -1;
+  color: #ffd93b;
+  font-size: 40px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.new-best {
+  color: #7dff9a;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* ---------- Small hint at the bottom while the mouse is not captured ---------- */
+#capture-hint {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: none;
+  text-align: center;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  pointer-events: none;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+#capture-hint.show {
+  display: block;
+}
+
+/* Narrow windows: the bottom has the goal panel and the tutorial card, so the hint sits under the goose. */
+@media (max-width: 959px) {
+  #capture-hint {
+    top: 64%;
+    bottom: auto;
+    padding: 0 16px;
+    font-size: 18px;
+  }
+}
+
+/* ---------- Touch screens ---------- */
+/* Phones have no keyboard, so the key list is replaced by a list of the touch controls. */
+.menu .touch-help,
+.menu button[data-action="fullscreen"] {
+  display: none;
+}
+
+html.touch-ui .menu .controls {
+  display: none;
+}
+
+html.touch-ui .menu .touch-help {
+  display: block;
+  max-width: 560px;
+  margin-top: 4px;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+}
+
+html.touch-ui .menu .touch-help b {
+  display: inline-block;
+  padding: 0 6px;
+  color: #3a2a00;
+  background: #fff;
+  border-radius: 5px;
+  text-shadow: none;
+}
+
+html.touch-ui .menu button[data-action="fullscreen"] {
+  display: block;
+}
+
+html.touch-ui .menu {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.touch-ui .menu button {
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+html.touch-ui .menu h1 {
+  font-size: clamp(34px, 9.5vw, 56px);
+}
+
+html.touch-ui .menu h2 {
+  font-size: clamp(30px, 8vw, 44px);
+}
+
+/* When the menu may not fit (it scrolls), the footer follows the content instead of sitting over it. */
+@media (max-height: 800px), (max-width: 560px) {
+  .menu .footer {
+    position: static;
+    margin-top: -4px;
+  }
+}
+
+/* Narrow screens (a phone held upright): buttons nearly as wide as the screen. */
+@media (max-width: 560px) {
+  .menu h1 {
+    font-size: clamp(34px, 9.5vw, 56px);
+  }
+  .menu .tagline {
+    font-size: 16px;
+  }
+  .menu button,
+  .menu button.secondary {
+    min-width: min(240px, 80vw);
+  }
+  .menu button.story-button,
+  .menu button.roam-button {
+    min-width: min(320px, 86vw);
+  }
+  .stats {
+    gap: 4px 20px;
+    padding: 12px 16px;
+    font-size: 17px;
+  }
+}
+
+/* Short screens (a phone turned sideways): the title on top, the buttons in a row, a smaller help text. */
+@media (max-height: 520px) {
+  .menu-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+  .menu-inner > h1,
+  .menu-inner > h2,
+  .menu-inner > .tagline,
+  .menu-inner > .controls,
+  .menu-inner > .touch-help,
+  .menu-inner > .best,
+  .menu-inner > .footer,
+  .menu-inner > div {
+    flex: 0 0 100%;
+  }
+  .menu-inner > .menu-more {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+  .menu button.story-button,
+  .menu button.roam-button {
+    min-width: 200px;
+  }
+  .menu button.story-button small {
+    font-size: 13px;
+  }
+  .menu h1 {
+    font-size: 40px;
+  }
+  .menu h2 {
+    font-size: 30px;
+  }
+  .menu .tagline {
+    margin: -4px 0 2px;
+    font-size: 15px;
+  }
+  .menu button,
+  .menu button.secondary {
+    min-width: 140px;
+    padding: 8px 18px;
+    font-size: 17px;
+  }
+  .menu .controls,
+  html.touch-ui .menu .touch-help {
+    margin: 0 auto;
+    padding: 6px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .menu .footer {
+    position: static;
+    font-size: 12px;
+  }
+  .stats {
+    grid-template-columns: auto auto auto auto;
+    gap: 2px 20px;
+    margin: 0;
+    padding: 8px 18px;
+    font-size: 15px;
+  }
+  .stats .big {
+    font-size: 30px;
+  }
+  .new-best {
+    font-size: 18px;
+  }
+}

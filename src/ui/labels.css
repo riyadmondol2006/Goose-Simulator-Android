@@ -1,0 +1,72 @@
+#world-labels {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  font-family: system-ui, sans-serif;
+}
+
+.world-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.world-label.speech {
+  max-width: 180px;
+  padding: 5px 10px;
+  color: #222;
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  animation: speech-pop 0.18s ease-out;
+}
+
+.world-label.speech::after {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -6px;
+  content: "";
+  background: #fff;
+  border-right: 2px solid #222;
+  border-bottom: 2px solid #222;
+  transform: rotate(45deg);
+}
+
+/* The goose's hint: a wider bubble whose text wraps. */
+.world-label.speech.hint {
+  width: max-content;
+  max-width: 240px;
+  white-space: normal;
+}
+
+@keyframes speech-pop {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Smaller speech bubbles on phones. */
+@media (max-width: 760px), (max-height: 500px) {
+  html.touch-ui .world-label.speech {
+    max-width: 150px;
+    padding: 3px 8px;
+    border-width: 2px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  html.touch-ui .world-label.speech.hint {
+    max-width: 190px;
+  }
+}

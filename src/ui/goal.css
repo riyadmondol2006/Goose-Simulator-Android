@@ -1,0 +1,436 @@
+/* The goal panel and the marker over the target (see GoalPanel.ts). */
+.goal {
+  position: absolute;
+  left: 16px;
+  bottom: 20px;
+  box-sizing: border-box;
+  width: 300px;
+  padding: 8px 12px 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border-left: 4px solid #ffd93b;
+  border-radius: 12px;
+}
+
+.goal-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  text-shadow: inherit;
+  cursor: default !important;
+  pointer-events: none; /* only a phone's one-line chip is a button (below): on a tablet it must not take the thumb's touches */
+}
+
+.goal-label {
+  color: #ffd93b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.goal-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.goal-count {
+  padding: 0 7px;
+  color: #3a2a00;
+  background: #ffd93b;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  text-shadow: none;
+}
+
+.goal-count:empty,
+.goal-dist:empty {
+  display: none;
+}
+
+.goal-dist {
+  color: #9fe8ff;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.goal-chevron {
+  display: none;
+}
+
+.goal-steps {
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  list-style: none;
+  counter-reset: goal-step;
+}
+
+.goal-steps li {
+  position: relative;
+  padding: 2px 0 2px 24px;
+  opacity: 0.72;
+  counter-increment: goal-step;
+}
+
+.goal-steps li::before {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  content: counter(goal-step);
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  font-size: 11px; /* (the step number in its little circle) */
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+}
+
+.goal-steps li.current {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.goal-steps li.current::before {
+  color: #3a2a00;
+  background: #ffd93b;
+  text-shadow: none;
+}
+
+.goal-steps li.done {
+  opacity: 0.5;
+}
+
+.goal-steps li.done::before {
+  color: #063;
+  content: "\2714";
+  background: #4ade80;
+  text-shadow: none;
+}
+
+.goal-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.goal-btn {
+  padding: 2px 9px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.goal-btn b {
+  display: inline-block;
+  min-width: 14px;
+  padding: 0 5px;
+  color: #3a2a00;
+  background: #fff;
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* A prank was finished: a green message, then the next goal. */
+.goal-toast {
+  display: none;
+  margin-bottom: 6px;
+  padding: 4px 8px;
+  color: #063;
+  background: #4ade80;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  text-shadow: none;
+}
+
+.goal.celebrate {
+  border-left-color: #4ade80;
+}
+
+.goal.celebrate .goal-toast {
+  display: block;
+  animation: goal-pop 0.4s ease-out;
+}
+
+.goal.empty .goal-steps,
+.goal.empty .goal-actions,
+.goal.empty .goal-dist {
+  display: none;
+}
+
+@keyframes goal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* Short desktop windows: only the step you are on, so the panel stays small. */
+@media (max-height: 640px) {
+  html:not(.touch-ui) .goal-steps li:not(.current) {
+    display: none;
+  }
+}
+
+/* The title row only reacts on phones (where it opens the steps). "#guide button" turns pointer events back on for
+   every button, so it is switched off again here with the same weight. */
+#guide .goal .goal-main {
+  pointer-events: none;
+}
+
+/* Tablets: buttons big enough for a thumb. */
+html.touch-ui .goal-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* ---------- The marker ---------- */
+.goal-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.goal-marker.show {
+  display: block;
+}
+
+/* On screen: a diamond that bobs above the target. */
+.gm-bob {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  animation: gm-bob 0.9s ease-in-out infinite;
+}
+
+.gm-diamond {
+  width: 100%;
+  height: 100%;
+  background: #ffd93b;
+  border: 3px solid #3a2a00;
+  border-radius: 5px;
+  box-shadow: 0 0 14px rgba(255, 217, 59, 0.95);
+  transform: rotate(45deg) scale(0.68);
+}
+
+/* Off screen: an arrow at the edge, pointing the way. */
+.gm-arrow {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  display: none;
+  width: 40px;
+  height: 40px;
+}
+
+.gm-arrow::before {
+  position: absolute;
+  inset: 4px;
+  content: "";
+  background: #ffd93b;
+  clip-path: polygon(0 12%, 100% 50%, 0 88%, 22% 50%);
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.9));
+}
+
+.goal-marker.edge .gm-bob {
+  display: none;
+}
+
+.goal-marker.edge .gm-arrow {
+  display: block;
+}
+
+.gm-text {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  padding: 1px 8px;
+  background: rgba(0, 0, 0, 0.62);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.gm-text b {
+  color: #9fe8ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-marker.edge .gm-text {
+  top: 24px;
+}
+
+.goal-marker.edge .gm-text span {
+  display: none;
+}
+
+/* The hint was asked for: the marker pulses. */
+.goal-marker.ping .gm-diamond {
+  animation: gm-ping 0.6s ease-out 3;
+}
+
+.goal-marker.ping .gm-arrow {
+  animation: gm-ping-arrow 0.6s ease-out 3;
+}
+
+@keyframes gm-bob {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes gm-ping {
+  50% {
+    box-shadow: 0 0 0 16px rgba(255, 217, 59, 0.45);
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+@keyframes gm-ping-arrow {
+  50% {
+    transform: scale(1.5);
+  }
+}
+
+/* ---------- Phones: a one-line chip, tap it to open the steps ---------- */
+@media (max-width: 760px), (max-height: 500px) {
+  html.touch-ui .goal {
+    position: static;
+    order: 1; /* above the tutorial card */
+    display: grid;
+    grid-template-areas:
+      "toast toast"
+      "main hint"
+      "steps steps"
+      "next next";
+    grid-template-columns: 1fr 52px;
+    width: auto;
+    padding: 0;
+    border-left-width: 3px;
+    border-radius: 10px;
+  }
+  html.touch-ui .goal-toast {
+    grid-area: toast;
+    margin: 4px 6px 0;
+  }
+  html.touch-ui #guide .goal .goal-main {
+    pointer-events: auto;
+  }
+  html.touch-ui .goal-main {
+    grid-area: main;
+    align-items: center;
+    min-width: 0;
+    gap: 6px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 6px 0 10px;
+    font-size: 13px;
+    cursor: pointer !important;
+  }
+  html.touch-ui .goal-label {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  html.touch-ui .goal-label::after {
+    content: ":";
+  }
+  html.touch-ui .goal-title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.15;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2; /* two lines before it is cut */
+  }
+  html.touch-ui .goal-dist {
+    font-size: 12px;
+  }
+  html.touch-ui .goal-dist:not(:empty)::before {
+    content: "\00B7\00A0";
+  }
+  html.touch-ui .goal-chevron {
+    display: block;
+    font-size: 13px;
+  }
+  html.touch-ui .goal-chevron::after {
+    content: "\25B8";
+  }
+  html.touch-ui .goal.open .goal-chevron::after {
+    content: "\25BE";
+  }
+  html.touch-ui .goal-steps {
+    display: none;
+    grid-area: steps;
+    margin: 0;
+    padding: 0 10px 6px;
+    font-size: 12px;
+  }
+  html.touch-ui .goal.open .goal-steps {
+    display: block;
+  }
+  html.touch-ui .goal-actions {
+    display: contents;
+  }
+  html.touch-ui .goal-hint {
+    grid-area: hint;
+    align-self: center;
+    justify-self: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 4px 0 0;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 16px;
+  }
+  html.touch-ui .goal-hint b {
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 16px;
+  }
+  html.touch-ui .goal-hint .goal-btn-text {
+    display: none;
+  }
+  html.touch-ui .goal-next {
+    display: none;
+    grid-area: next;
+    min-height: 44px;
+    margin: 0 8px 8px;
+    font-size: 13px;
+  }
+  html.touch-ui .goal.open .goal-next {
+    display: block;
+  }
+  html.touch-ui .goal.empty .goal-hint {
+    display: none;
+  }
+}

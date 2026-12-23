@@ -1,0 +1,255 @@
+/* The "How to play" panel (see HowToPlay.ts): a scrollable panel over the menus, like the prank book. */
+.howto {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: rgba(6, 12, 9, 0.72);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  user-select: none;
+}
+
+.howto.show {
+  display: flex;
+}
+
+.howto-panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(680px, 96vw);
+  max-height: 92vh;
+  min-height: 0;
+  background: rgba(20, 34, 26, 0.97);
+  border-radius: 14px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+.howto-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 8px;
+}
+
+.howto-head h2 {
+  margin: 0;
+  color: #ffd93b;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.howto-close,
+.howto-replay {
+  min-width: 90px;
+  min-height: 44px;
+  padding: 8px 20px;
+  color: #3a2a00;
+  background: #ffd93b;
+  border: 0;
+  border-bottom: 4px solid #c99a12;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.howto-body {
+  flex: 1;
+  min-height: 0; /* lets the flex child shrink, so it scrolls instead of growing past the screen */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 0 20px 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  -webkit-overflow-scrolling: touch;
+}
+
+.howto h3 {
+  margin: 16px 0 6px;
+  color: #ffd93b;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.howto p {
+  margin: 6px 0;
+}
+
+.howto b {
+  font-weight: 800;
+}
+
+.howto-keys {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.howto-keys th,
+.howto-keys td {
+  padding: 5px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.howto-keys th {
+  width: 36%;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.howto-keys b {
+  display: inline-block;
+  min-width: 20px;
+  margin-right: 3px;
+  padding: 0 6px;
+  color: #3a2a00;
+  background: #fff;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.howto dl {
+  margin: 0;
+}
+
+.howto dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-weight: 800;
+}
+
+.howto dd {
+  margin: 2px 0 0 0;
+  opacity: 0.88;
+}
+
+.howto-bar {
+  display: inline-block;
+  width: 34px;
+  height: 8px;
+  background: #ffd93b;
+  border-radius: 4px;
+}
+
+.howto-bar.red {
+  background: #ff4d4d;
+}
+
+.howto-chip {
+  padding: 1px 8px;
+  color: #3a2a00;
+  background: #ff9a1f;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.howto-chip.chain {
+  background: #ffb347;
+}
+
+.howto-chip.caught {
+  color: #fff;
+  background: #c23a3a;
+}
+
+.howto-eye {
+  display: inline-block;
+  width: 26px;
+  height: 14px;
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.howto-diamond {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: #ffd93b;
+  border: 2px solid #3a2a00;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.howto-towns {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto-towns li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.howto-towns i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+}
+
+.howto-towns span {
+  flex: 1;
+}
+
+.howto-towns em {
+  color: #ffd93b;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.howto-note {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+@supports (height: 100dvh) {
+  .howto-panel {
+    max-height: 92dvh;
+  }
+}
+
+/* Phones: the panel fills the screen. */
+@media (max-width: 560px), (max-height: 520px) {
+  .howto {
+    align-items: stretch;
+  }
+  .howto-panel {
+    width: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+  .howto-head {
+    padding: 8px 14px 4px;
+  }
+  .howto-head h2 {
+    font-size: 26px;
+  }
+  .howto-body {
+    padding: 0 14px 14px;
+    font-size: 14px;
+  }
+  .howto-keys th {
+    width: 38%;
+  }
+}

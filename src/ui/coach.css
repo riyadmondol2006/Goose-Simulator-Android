@@ -1,0 +1,348 @@
+/* The tutorial card and the hint bubble (see Coach.ts). */
+.coach {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  display: none;
+  box-sizing: border-box;
+  width: clamp(250px, calc(100vw - 680px), 440px); /* fits between the prank list and the score column */
+  padding: 10px 14px 12px;
+  background: rgba(12, 24, 18, 0.84);
+  border: 2px solid rgba(255, 217, 59, 0.75);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+}
+
+.coach.show {
+  display: block;
+}
+
+.coach.enter {
+  animation: coach-in 0.3s ease-out;
+}
+
+.coach-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coach-tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: #3a2a00;
+  background: #ffd93b;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 900;
+  text-shadow: none;
+}
+
+.coach-tag {
+  color: #ffd93b;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.coach-dots {
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.coach-dots i {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.coach-dots i.done {
+  background: #4ade80;
+}
+
+.coach-dots i.current {
+  background: #ffd93b;
+  box-shadow: 0 0 0 3px rgba(255, 217, 59, 0.35);
+}
+
+.coach-title {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.coach-line {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.coach-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.coach-buttons button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.coach-skip {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.coach-next {
+  color: #3a2a00;
+  background: #ffd93b;
+  border: 0;
+  border-bottom: 3px solid #c99a12;
+}
+
+/* A step is done: the number turns into a green tick that pops, and the card gets a green edge. */
+.coach[data-phase="success"],
+.coach[data-phase="finished"] {
+  border-color: #4ade80;
+}
+
+.coach[data-phase="success"] .coach-tick,
+.coach[data-phase="finished"] .coach-tick {
+  color: #063;
+  background: #4ade80;
+  animation: coach-pop 0.45s ease-out;
+}
+
+@keyframes coach-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+@keyframes coach-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    box-shadow: 0 0 0 8px rgba(74, 222, 128, 0.4);
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Tablets: the pause button has the top middle, so the card sits just under it, and its buttons fit a thumb. */
+html.touch-ui .coach {
+  top: calc(max(env(safe-area-inset-top, 0px), 8px) + 56px);
+}
+
+html.touch-ui .coach-buttons button {
+  min-height: 44px;
+}
+
+/* Narrow windows: there is no room between the prank list and the score column, and the middle is the goose, so the
+   card goes to the free bottom right corner (desktops have no touch buttons there). */
+@media (max-width: 959px) {
+  html:not(.touch-ui) .coach {
+    top: auto;
+    right: 16px;
+    bottom: 20px;
+    left: auto;
+    width: min(300px, calc(100vw - 350px));
+    transform: none;
+  }
+  html:not(.touch-ui) .coach.enter {
+    animation-name: coach-in-phone;
+  }
+}
+
+/* Tablets held upright: the bottom right has the buttons, so the card goes under the prank list, in the left column
+   (--guide-top is the list's bottom edge, see GoalPanel.ts). */
+@media (min-width: 761px) and (max-width: 959px) and (min-height: 501px) {
+  html.touch-ui .coach {
+    top: var(--guide-top, 300px);
+    left: max(env(safe-area-inset-left, 0px), 12px);
+    width: 318px;
+    transform: none;
+  }
+  html.touch-ui .coach.enter {
+    animation-name: coach-in-phone;
+  }
+}
+
+/* ---------- The hint bubble at the bottom ---------- */
+.prompt {
+  position: absolute;
+  left: calc(50% + 160px); /* the middle of the room right of the goal panel */
+  bottom: 72px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  max-width: min(560px, calc(100vw - 360px));
+  padding: 6px 16px;
+  background: rgba(0, 0, 0, 0.62);
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.prompt.show {
+  display: flex;
+  animation: prompt-in 0.15s ease-out;
+}
+
+.prompt-key {
+  min-width: 24px;
+  padding: 1px 8px;
+  color: #3a2a00;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 15px;
+  text-align: center;
+  text-shadow: none;
+}
+
+.prompt[data-kind="run"] {
+  background: rgba(200, 30, 30, 0.85);
+}
+
+.prompt[data-kind="tip"] {
+  padding: 8px 18px;
+  border-radius: 16px;
+  font-size: 16px;
+  text-align: center;
+  white-space: normal;
+}
+
+@keyframes prompt-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+
+/* Tablets have the touch buttons in the bottom right corner: the bubble stays in the middle, between them and the goal. */
+@media (min-width: 761px) and (min-height: 501px) {
+  html.touch-ui .prompt {
+    left: 50%;
+    max-width: calc(100vw - 660px);
+  }
+}
+
+/* ---------- Phones ---------- */
+/* The card sits under the goal chip. Its only touch targets (Skip, Next) are in its top row, so the rest of the card
+   (the text and the dots) lets touches through to the stick and the look area underneath. */
+@media (max-width: 760px), (max-height: 500px) {
+  html.touch-ui .coach.show {
+    display: grid;
+    grid-template-areas:
+      "tick title buttons"
+      "line line line"
+      "dots dots dots";
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 8px;
+    order: 2;
+    position: static;
+    width: auto;
+    padding: 6px 8px 8px;
+    border-radius: 12px;
+    transform: none;
+  }
+  html.touch-ui .coach.enter {
+    animation-name: coach-in-phone;
+  }
+  html.touch-ui .coach-head {
+    display: contents;
+  }
+  html.touch-ui .coach-tick {
+    grid-area: tick;
+  }
+  html.touch-ui .coach-tag {
+    display: none; /* the number in the circle and the dots already say where you are */
+  }
+  html.touch-ui .coach-dots {
+    grid-area: dots;
+    margin: 6px 0 0;
+  }
+  html.touch-ui .goal-open .coach {
+    display: none; /* the step list of the goal is open: it needs the room */
+  }
+  html.touch-ui .coach-title {
+    grid-area: title;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.15;
+  }
+  html.touch-ui .coach-line {
+    grid-area: line;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  html.touch-ui .coach-buttons {
+    grid-area: buttons;
+    margin: 0;
+    gap: 4px;
+  }
+  html.touch-ui .coach-buttons button {
+    min-height: 44px;
+    padding: 4px 10px;
+  }
+  html.touch-ui .coach-more {
+    display: none; /* "Skip" is enough here */
+  }
+
+  /* The bubble sits at the bottom, between the stick and the buttons, and never goes under them. */
+  html.touch-ui .prompt {
+    right: 172px;
+    bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+    left: 8px;
+    width: max-content;
+    max-width: calc(100vw - 180px);
+    margin: 0 auto;
+    padding: 5px 12px;
+    font-size: 14px;
+    transform: none;
+  }
+  html.touch-ui .prompt-key {
+    font-size: 12px;
+  }
+  html.touch-ui .prompt[data-kind="tip"] {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape), (max-height: 500px) and (orientation: landscape) {
+  html.touch-ui .prompt {
+    right: 240px;
+    max-width: calc(100vw - 250px);
+  }
+}
+
+@keyframes coach-in-phone {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

@@ -1,0 +1,1157 @@
+/* The endings: the unlock toast, the Watch ending / Keep playing offer, the Sleep button, the nest label, the Endings
+   gallery, and the ending scene (letterbox bars and the card the epilogue is printed on). See EndingOffer.ts,
+   EndingsGallery.ts and EndingScene.ts. */
+
+/* Everything here is sized in --e: 16 px on phones and small windows, growing with the smaller side of the screen (about
+   22 px on a 1080p screen, 37 px on a 4K one), so the endings UI stays readable on any screen. */
+.ending-toast,
+.ending-offer,
+.ending-sleep,
+.endings-gallery,
+.ending-scene,
+.nest-label {
+  --e: clamp(16px, calc(8px + 1.333vmin), 40px);
+}
+
+/* ---------- The unlock toast ---------- */
+.ending-toast {
+  position: fixed;
+  top: calc(var(--e) * 4.75);
+  left: 50%;
+  z-index: 6;
+  display: none;
+  max-width: min(calc(var(--e) * 35), 92vw);
+  padding: calc(var(--e) * 0.5) calc(var(--e) * 1.25);
+  box-sizing: border-box;
+  color: #3a2a00;
+  background: #ffd93b;
+  border-bottom: 4px solid #c99a12;
+  border-radius: calc(var(--e) * 0.875);
+  font-family: system-ui, sans-serif;
+  font-size: calc(var(--e) * 1.125);
+  font-weight: 900;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  transform: translateX(-50%);
+  box-shadow: 0 calc(var(--e) * 0.375) calc(var(--e) * 1.5) rgba(0, 0, 0, 0.45);
+}
+
+.ending-toast.show {
+  display: block;
+  animation: ending-toast-in 0.35s ease-out;
+}
+
+@keyframes ending-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-14px) scale(0.92);
+  }
+}
+
+/* ---------- The offer ---------- */
+.ending-offer {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: rgba(6, 12, 9, 0.35);
+  pointer-events: none; /* only the card catches clicks */
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  user-select: none;
+}
+
+.ending-offer.show {
+  display: flex;
+}
+
+.ending-offer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--e) * 0.5);
+  box-sizing: border-box;
+  width: min(calc(var(--e) * 26.25), 92vw);
+  padding: calc(var(--e) * 1.125) calc(var(--e) * 1.375) calc(var(--e) * 1.25);
+  background: rgba(20, 34, 26, 0.96);
+  border: 2px solid rgba(255, 217, 59, 0.55);
+  border-radius: calc(var(--e) * 1);
+  box-shadow: 0 calc(var(--e) * 0.5) calc(var(--e) * 2.5) rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+  animation: ending-offer-in 0.25s ease-out;
+}
+
+@keyframes ending-offer-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--e) * 0.625)) scale(0.96);
+  }
+}
+
+.ending-offer-tag {
+  color: #ffd93b;
+  font-size: calc(var(--e) * 0.8125);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ending-offer-title {
+  font-size: calc(var(--e) * 1.875);
+  font-weight: 900;
+  line-height: 1.1;
+  text-shadow: 0 2px calc(var(--e) * 0.375) rgba(0, 0, 0, 0.6);
+}
+
+.ending-offer-note {
+  font-size: calc(var(--e) * 0.8125);
+  opacity: 0.7;
+}
+
+.ending-offer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--e) * 0.625);
+  margin-top: calc(var(--e) * 0.375);
+}
+
+.ending-offer-buttons button {
+  min-width: calc(var(--e) * 10.625);
+  min-height: calc(var(--e) * 3);
+  padding: calc(var(--e) * 0.5) calc(var(--e) * 1.125);
+  color: #3a2a00;
+  background: #ffd93b;
+  border: 0;
+  border-bottom: 4px solid #c99a12;
+  border-radius: calc(var(--e) * 0.75);
+  font-family: inherit;
+  font-size: calc(var(--e) * 1.125);
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ending-offer-buttons button.ending-keep {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-bottom-color: rgba(255, 255, 255, 0.28);
+}
+
+.ending-offer-buttons button:hover {
+  filter: brightness(1.1);
+}
+
+.ending-offer-buttons .key {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 calc(var(--e) * 0.375);
+  color: #3a2a00;
+  background: #fff;
+  border-radius: calc(var(--e) * 0.3125);
+  font-size: calc(var(--e) * 0.75);
+}
+
+/* Bigger screens have the prank list on the left and the score column on the right: the panel sits a bit right of the middle. */
+@media (min-width: 761px) and (min-height: 501px) {
+  .ending-offer {
+    padding-left: calc(var(--e) * 7);
+  }
+}
+
+/* Short screens (a phone turned sideways): a lower, wider panel, so the toast above it stays free. */
+@media (max-height: 520px) {
+  .ending-offer-card {
+    width: min(calc(var(--e) * 28.75), 92vw);
+    gap: 4px;
+    padding: calc(var(--e) * 0.5) calc(var(--e) * 1) calc(var(--e) * 0.625);
+  }
+  .ending-offer-title {
+    font-size: calc(var(--e) * 1.5);
+  }
+  .ending-offer-note {
+    display: none;
+  }
+  .ending-offer-buttons {
+    margin-top: 2px;
+  }
+  .ending-toast {
+    top: calc(var(--e) * 3.875);
+    padding: 4px calc(var(--e) * 0.875);
+    font-size: calc(var(--e) * 0.9375);
+  }
+}
+
+/* ---------- The Sleep button (in the nest) ---------- */
+.ending-sleep {
+  position: fixed;
+  left: calc(50% + calc(var(--e) * 10)); /* the middle of the room right of the goal panel, like the hint bubble */
+  bottom: calc(var(--e) * 8);
+  z-index: 4; /* above the touch layer (3), so a thumb can reach it */
+  display: none;
+  align-items: center;
+  gap: calc(var(--e) * 0.5);
+  box-sizing: border-box;
+  min-height: calc(var(--e) * 3);
+  padding: calc(var(--e) * 0.5) calc(var(--e) * 1.25);
+  color: #3a2a00;
+  background: #ffd93b;
+  border: 3px solid #fff;
+  border-radius: calc(var(--e) * 62.4375);
+  font-family: system-ui, sans-serif;
+  font-size: calc(var(--e) * 1.125);
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transform: translateX(-50%);
+  box-shadow: 0 4px calc(var(--e) * 1.125) rgba(0, 0, 0, 0.5);
+}
+
+/* A tip bubble can wrap to several lines and would sit under the button: while the button shows, tips wait. */
+html.sleep-open #guide .prompt[data-kind="tip"] {
+  visibility: hidden;
+}
+
+.ending-sleep.show {
+  display: flex;
+  animation: ending-sleep-in 0.2s ease-out;
+}
+
+.ending-sleep .key {
+  min-width: calc(var(--e) * 1.375);
+  padding: 1px calc(var(--e) * 0.4375);
+  color: #ffd93b;
+  background: #3a2a00;
+  border-radius: calc(var(--e) * 0.375);
+  font-size: calc(var(--e) * 0.9375);
+  text-align: center;
+}
+
+.ending-sleep .key[hidden] {
+  display: none;
+}
+
+@keyframes ending-sleep-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(calc(var(--e) * 0.5));
+  }
+}
+
+@media (min-width: 761px) and (min-height: 501px) {
+  html.touch-ui .ending-sleep {
+    left: 50%;
+  }
+}
+
+/* Phones: the button sits at the bottom left, above the hint bubble (which can wrap to several lines when the screen is narrow;
+   the stick floats where the thumb lands). */
+@media (max-width: 760px), (max-height: 500px) {
+  html.touch-ui .ending-sleep {
+    left: max(env(safe-area-inset-left, 0px), calc(var(--e) * 0.5));
+    bottom: calc(max(env(safe-area-inset-bottom, 0px), calc(var(--e) * 0.75)) + calc(var(--e) * 3.875));
+    max-width: calc(100vw - calc(var(--e) * 11.875));
+    padding: calc(var(--e) * 0.375) calc(var(--e) * 1);
+    font-size: calc(var(--e) * 1);
+    transform: none;
+  }
+  @keyframes ending-sleep-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  html.touch-ui .ending-sleep {
+    bottom: calc(max(env(safe-area-inset-bottom, 0px), calc(var(--e) * 0.75)) + calc(var(--e) * 7));
+  }
+}
+
+/* ---------- The label over the nest ---------- */
+.nest-label {
+  padding: 2px calc(var(--e) * 0.625);
+  color: #5a3e08;
+  background: rgba(240, 220, 154, 0.95);
+  border: 2px solid #b88a3a;
+  border-radius: calc(var(--e) * 62.4375);
+  font-size: calc(var(--e) * 0.8125);
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.ending-icon {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+}
+
+/* ---------- The results screen: the ending ---------- */
+.ending-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: min(460px, 92vw);
+  margin: 4px 0 8px;
+  padding: 10px 18px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 12px;
+}
+
+.ending-result .ending-result-tag {
+  color: #ffd93b;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ending-result .ending-result-title {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.ending-result .ending-result-count {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.ending-result .ending-close {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.ending-result .ending-close b {
+  color: #ffb347;
+}
+
+.ending-result .ending-close ul {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0.85;
+}
+
+/* ---------- The Endings gallery ---------- */
+.endings-gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: rgba(6, 12, 9, 0.72);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  user-select: none;
+}
+
+.endings-gallery.show {
+  display: flex;
+}
+
+.endings-panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(calc(var(--e) * 62.5), 96vw);
+  max-height: 92vh;
+  min-height: 0;
+  background: rgba(20, 34, 26, 0.97);
+  border-radius: calc(var(--e) * 0.875);
+  box-shadow: 0 calc(var(--e) * 0.5) calc(var(--e) * 2.5) rgba(0, 0, 0, 0.6);
+}
+
+.endings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--e) * 0.875) calc(var(--e) * 1.25) calc(var(--e) * 0.5);
+}
+
+.endings-head h2 {
+  margin: 0;
+  color: #ffd93b;
+  font-size: calc(var(--e) * 2);
+  font-weight: 900;
+}
+
+.endings-count {
+  margin-left: calc(var(--e) * 0.375);
+  padding: 1px calc(var(--e) * 0.625);
+  color: #3a2a00;
+  background: #ffd93b;
+  border-radius: calc(var(--e) * 0.75);
+  font-size: calc(var(--e) * 1.125);
+  vertical-align: 4px;
+}
+
+.endings-close {
+  min-width: calc(var(--e) * 5.625);
+  min-height: calc(var(--e) * 2.75);
+  padding: calc(var(--e) * 0.5) calc(var(--e) * 1.25);
+  color: #3a2a00;
+  background: #ffd93b;
+  border: 0;
+  border-bottom: 4px solid #c99a12;
+  border-radius: calc(var(--e) * 0.75);
+  font-family: inherit;
+  font-size: calc(var(--e) * 1.125);
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.endings-body {
+  flex: 1;
+  min-height: 0; /* lets the flex child shrink, so it scrolls instead of growing past the screen */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 0 calc(var(--e) * 1.25) calc(var(--e) * 1.125);
+  text-align: left;
+  -webkit-overflow-scrolling: touch;
+}
+
+.endings-bar {
+  height: calc(var(--e) * 0.5);
+  margin: 2px 0 calc(var(--e) * 0.875);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.endings-bar i {
+  display: block;
+  height: 100%;
+  background: #ffd93b;
+}
+
+.endings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--e) * 14.375), 1fr));
+  gap: calc(var(--e) * 0.625);
+}
+
+.ending-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: calc(var(--e) * 0.625) calc(var(--e) * 0.75) calc(var(--e) * 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid var(--accent, #ffd93b);
+  border-radius: calc(var(--e) * 0.625);
+  overflow-wrap: anywhere;
+}
+
+.ending-card header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--e) * 0.5);
+  color: var(--accent, #ffd93b);
+}
+
+.ending-card .ending-icon {
+  flex: none;
+  width: calc(var(--e) * 1.25);
+  height: calc(var(--e) * 1.25);
+}
+
+.ending-card .ending-number {
+  font-size: calc(var(--e) * 0.75);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.ending-card .ending-kind,
+.ending-card .ending-secret {
+  margin-left: auto;
+  padding: 0 calc(var(--e) * 0.5);
+  color: #1a1a1a;
+  background: var(--accent, #ffd93b);
+  border-radius: calc(var(--e) * 0.5);
+  font-size: max(12px, calc(var(--e) * 0.6875)); /* never below 12 px (it was 11 px on phones) */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ending-card h3 {
+  margin: calc(var(--e) * 0.375) 0 4px;
+  font-size: calc(var(--e) * 1.125);
+  line-height: 1.2;
+}
+
+.ending-card .ending-hint {
+  margin: 0;
+  font-size: calc(var(--e) * 0.875);
+  font-style: italic;
+  line-height: 1.35;
+  opacity: 0.8;
+}
+
+.ending-card .ending-epilogue p {
+  margin: 0 0 3px;
+  font-size: calc(var(--e) * 0.8125);
+  line-height: 1.35;
+  opacity: 0.9;
+}
+
+.ending-card.locked {
+  background: rgba(255, 255, 255, 0.04);
+  border-left-style: dashed;
+}
+
+.ending-card.locked h3 {
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.3em;
+}
+
+.ending-card.locked header {
+  opacity: 0.65;
+}
+
+.ending-card[data-category="loud"] { --accent: #ff7a59; }
+.ending-card[data-category="sneaky"] { --accent: #7fb8ff; }
+.ending-card[data-category="kind"] { --accent: #ff8fb8; }
+.ending-card[data-category="speedy"] { --accent: #ffd93b; }
+.ending-card[data-category="completionist"] { --accent: #7dff9a; }
+.ending-card[data-category="silly"] { --accent: #c9a6ff; }
+
+@supports (height: 100dvh) {
+  .endings-panel {
+    max-height: 92dvh;
+  }
+}
+
+/* Phones (and any short screen): the gallery fills the screen, with tighter cards. */
+@media (max-width: 560px), (max-height: 520px) {
+  .endings-gallery {
+    align-items: stretch;
+  }
+  .endings-panel {
+    width: 100%;
+    max-height: none;
+    background: rgb(20, 34, 26); /* opaque: nothing of the menu behind shows through */
+    border-radius: 0;
+  }
+  .endings-head {
+    padding: calc(var(--e) * 0.5) calc(var(--e) * 0.875) 4px;
+  }
+  .endings-head h2 {
+    font-size: calc(var(--e) * 1.625);
+  }
+  .endings-count {
+    font-size: calc(var(--e) * 0.9375);
+  }
+  .endings-body {
+    padding: 0 calc(var(--e) * 0.875) calc(var(--e) * 0.875);
+  }
+  .endings-grid {
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--e) * 12.5), 1fr));
+  }
+}
+
+html.touch-ui .endings-close {
+  min-height: calc(var(--e) * 3);
+}
+
+/* ---------- The ending scene ---------- */
+.ending-scene {
+  --bar: max(11vh, calc(var(--e) * 2.875)); /* the height of a letterbox bar */
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: none;
+  overflow: hidden;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ending-scene.show {
+  display: block;
+}
+
+.es-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--bar);
+  background: #000;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.es-bar.top {
+  top: 0;
+  transform: translateY(-100%);
+}
+
+.es-bar.bottom {
+  bottom: 0;
+  transform: translateY(100%);
+}
+
+.ending-scene.on .es-bar {
+  transform: none;
+}
+
+/* The Skip button sits in the bottom bar: nothing else is ever there. */
+/* It grows with the bar too (--e stops growing at 40 px), so on a 4K screen it is not a small chip in a huge bar. */
+.es-skip {
+  --skip-h: max(calc(var(--e) * 2.5), calc(var(--bar) * 0.46));
+  position: absolute;
+  bottom: calc((var(--bar) - var(--skip-h)) / 2);
+  right: max(env(safe-area-inset-right, 0px), calc(var(--e) * 0.875));
+  min-width: max(calc(var(--e) * 4.5), calc(var(--bar) * 0.85));
+  min-height: var(--skip-h);
+  padding: calc(var(--e) * 0.375) calc(var(--e) * 1);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: calc(var(--skip-h) / 2);
+  font-family: inherit;
+  font-size: max(calc(var(--e) * 0.9375), calc(var(--bar) * 0.17));
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  opacity: 0;
+  transition: opacity 0.6s 0.8s;
+}
+
+.ending-scene.on .es-skip {
+  opacity: 0.85;
+}
+
+/* The card the epilogue is printed on. */
+.es-card-host {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bar) + calc(var(--e) * 0.75));
+  display: flex;
+  justify-content: center;
+  padding: 0 calc(var(--e) * 0.75);
+  pointer-events: none;
+}
+
+.es-card {
+  box-sizing: border-box;
+  width: min(calc(var(--e) * 36.25), 100%);
+  padding: calc(var(--e) * 0.625) calc(var(--e) * 1.25) calc(var(--e) * 0.75);
+  text-align: left;
+  opacity: 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ending-scene.card .es-card {
+  opacity: 1;
+  animation: es-card-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.es-kicker {
+  font-size: calc(var(--e) * 0.75);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.es-tag {
+  margin-top: 2px;
+  font-size: calc(var(--e) * 0.8125);
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.es-title {
+  margin: 1px 0 calc(var(--e) * 0.375);
+  font-size: clamp(calc(var(--e) * 1.375), 4.4vw, calc(var(--e) * 2.125));
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.es-lines p {
+  min-height: 1.35em;
+  margin: 0 0 3px;
+  font-size: clamp(calc(var(--e) * 0.875), 2.4vw, calc(var(--e) * 1.0625));
+  line-height: 1.35;
+}
+
+.es-rest {
+  visibility: hidden; /* the rest of the line takes its room from the start, so the card does not grow while it is typed */
+}
+
+.es-lines p.typing .es-typed::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: currentColor;
+  animation: es-blink 0.5s steps(2) infinite;
+}
+
+@keyframes es-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes es-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--e) * 1.5)) scale(0.96);
+  }
+}
+
+/* A plain card. */
+.es-card[data-card="plain"] {
+  color: #fff;
+  background: rgba(10, 18, 14, 0.86);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: calc(var(--e) * 0.875);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.es-card[data-card="plain"] .es-kicker {
+  color: #ffd93b;
+}
+
+/* A newspaper: it spins in. */
+.es-card[data-card="newspaper"] {
+  color: #1d1b16;
+  background: linear-gradient(#f4eddb, #e8dfc6);
+  border: 1px solid #b9ad8c;
+  border-radius: 3px;
+  box-shadow: 0 calc(var(--e) * 0.625) calc(var(--e) * 1.875) rgba(0, 0, 0, 0.55);
+  font-family: Georgia, "Times New Roman", serif;
+  text-shadow: none;
+  transform: rotate(-1deg);
+}
+
+.ending-scene.card .es-card[data-card="newspaper"] {
+  animation: es-news-in 0.9s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@keyframes es-news-in {
+  from {
+    opacity: 0;
+    transform: rotate(-540deg) scale(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1deg) scale(1);
+  }
+}
+
+.es-card[data-card="newspaper"] .es-kicker {
+  padding-bottom: 3px;
+  border-bottom: 3px double #1d1b16;
+  font-size: calc(var(--e) * 0.9375);
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.es-card[data-card="newspaper"] .es-title {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* A postcard: a stamp, an airmail border, handwriting. */
+.es-card[data-card="postcard"] {
+  position: relative;
+  color: #25324a;
+  background: #fbf6e8;
+  border: calc(var(--e) * 0.5) solid transparent;
+  border-image: repeating-linear-gradient(135deg, #d9453a 0 calc(var(--e) * 0.75), #fbf6e8 calc(var(--e) * 0.75) calc(var(--e) * 1.25), #3f77c4 calc(var(--e) * 1.25) calc(var(--e) * 2), #fbf6e8 calc(var(--e) * 2) calc(var(--e) * 2.5)) 8;
+  box-shadow: 0 calc(var(--e) * 0.625) calc(var(--e) * 1.875) rgba(0, 0, 0, 0.5);
+  font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+  text-shadow: none;
+  transform: rotate(1.2deg);
+}
+
+.es-card[data-card="postcard"] .es-kicker {
+  color: #c0392b;
+  font-size: calc(var(--e) * 0.8125);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.es-card[data-card="postcard"] .es-stamp {
+  position: absolute;
+  top: calc(var(--e) * 0.5);
+  right: calc(var(--e) * 0.625);
+  width: calc(var(--e) * 2.75);
+  height: calc(var(--e) * 3.25);
+  padding: 4px;
+  box-sizing: border-box;
+  color: #3f77c4;
+  background: #fff;
+  border: 2px dashed #3f77c4;
+  transform: rotate(4deg);
+}
+
+.es-foot {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A poster: loud colors. */
+.es-card[data-card="poster"] {
+  color: #1c1c1c;
+  background: linear-gradient(160deg, #ffe46b, #ffc43d);
+  border: calc(var(--e) * 0.3125) solid #1c1c1c;
+  border-radius: calc(var(--e) * 0.375);
+  box-shadow: 0 0 0 4px #ffe46b, 0 calc(var(--e) * 0.75) calc(var(--e) * 1.875) rgba(0, 0, 0, 0.55);
+  text-shadow: none;
+}
+
+.es-card[data-card="poster"] .es-kicker {
+  margin: -10px -20px calc(var(--e) * 0.375);
+  padding: 3px calc(var(--e) * 1.25);
+  color: #ffe46b;
+  background: #1c1c1c;
+  text-align: center;
+}
+
+.es-card[data-card="poster"] .es-title {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.es-card[data-card="poster"] .es-lines p {
+  font-weight: 800;
+}
+
+/* ---------- The extras ---------- */
+.es-decor-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.es-decor {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.ending-scene.decor .es-decor {
+  opacity: 1;
+}
+
+.es-hearts,
+.es-confetti {
+  inset: 0;
+  overflow: hidden;
+}
+
+.es-hearts i {
+  position: absolute;
+  bottom: var(--bar);
+  color: #ff5d8f;
+  font-size: calc(var(--e) * 1.875);
+  font-style: normal;
+  opacity: 0;
+  text-shadow: 0 2px calc(var(--e) * 0.375) rgba(0, 0, 0, 0.4);
+  animation: es-heart 3.4s ease-out infinite;
+}
+
+@keyframes es-heart {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48vh) translateX(calc(var(--e) * 1.125)) scale(1.2);
+  }
+}
+
+.es-confetti i {
+  position: absolute;
+  top: -20px;
+  width: calc(var(--e) * 0.5625);
+  height: calc(var(--e) * 0.875);
+  animation: es-confetti 3s linear infinite;
+}
+
+@keyframes es-confetti {
+  to {
+    transform: translateY(105vh) rotate(720deg);
+  }
+}
+
+.es-certificate {
+  top: calc(var(--bar) + calc(var(--e) * 0.75));
+  left: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(calc(var(--e) * 13.75), 36vw);
+  padding: calc(var(--e) * 0.625) calc(var(--e) * 0.75);
+  box-sizing: border-box;
+  color: #4a3a12;
+  background: #fffbea;
+  border: calc(var(--e) * 0.3125) double #c9a227;
+  box-shadow: 0 calc(var(--e) * 0.375) calc(var(--e) * 1.125) rgba(0, 0, 0, 0.45);
+  font-family: Georgia, serif;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+.es-certificate b {
+  font-size: calc(var(--e) * 1.0625);
+  letter-spacing: 0.2em;
+}
+
+.es-certificate span,
+.es-certificate em {
+  font-size: calc(var(--e) * 0.75);
+}
+
+.es-certificate strong {
+  margin: 2px 0 4px;
+  font-size: calc(var(--e) * 0.9375);
+}
+
+.es-certificate .es-sign {
+  width: calc(var(--e) * 2.125);
+  height: calc(var(--e) * 2.5);
+  color: #3a3a3a;
+}
+
+.es-corkboard {
+  top: calc(var(--bar) + calc(var(--e) * 0.75));
+  left: 4%;
+  width: min(calc(var(--e) * 17.5), 42vw);
+  height: min(calc(var(--e) * 10.625), 26vh);
+  background: #b98a55;
+  border: calc(var(--e) * 0.375) solid #6b4a2a;
+  border-radius: 4px;
+  box-shadow: 0 calc(var(--e) * 0.375) calc(var(--e) * 1.125) rgba(0, 0, 0, 0.5);
+}
+
+.es-corkboard i {
+  position: absolute;
+  width: 30%;
+  height: 38%;
+  background: radial-gradient(circle at 50% 42%, #8a8a8a 0 26%, #ddd 52%);
+  border: 4px solid #fff;
+  filter: blur(1.2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.es-corkboard svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.es-vs {
+  top: calc(var(--bar) + calc(var(--e) * 0.875));
+  left: 50%;
+  display: flex;
+  align-items: stretch;
+  transform: translateX(-50%);
+  box-shadow: 0 calc(var(--e) * 0.5) calc(var(--e) * 1.5) rgba(0, 0, 0, 0.5);
+}
+
+.es-vs span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(calc(var(--e) * 9.375), 28vw);
+  padding: calc(var(--e) * 0.5) calc(var(--e) * 0.875);
+  font-size: clamp(calc(var(--e) * 0.875), 3vw, calc(var(--e) * 1.25));
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.es-vs span:first-child {
+  background: #a8322a;
+}
+
+.es-vs span:last-child {
+  background: #2a5aa8;
+}
+
+.es-vs b {
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--e) * 0.75);
+  color: #ffe46b;
+  background: #111;
+  font-size: clamp(calc(var(--e) * 1.375), 5vw, calc(var(--e) * 2.125));
+  font-style: italic;
+  font-weight: 900;
+}
+
+.es-plaque {
+  top: calc(var(--bar) + calc(var(--e) * 0.875));
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--e) * 0.5) calc(var(--e) * 1.375);
+  color: #3b2a08;
+  background: linear-gradient(#e7c867, #b78d2e);
+  border: 3px solid #7a5a14;
+  border-radius: calc(var(--e) * 0.375);
+  box-shadow: 0 calc(var(--e) * 0.375) calc(var(--e) * 1.125) rgba(0, 0, 0, 0.5);
+  font-size: clamp(calc(var(--e) * 0.875), 2.8vw, calc(var(--e) * 1.25));
+  letter-spacing: 0.06em;
+  transform: translateX(-50%);
+}
+
+.es-postcards {
+  top: calc(var(--bar) + calc(var(--e) * 0.75));
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: calc(var(--e) * 0.5);
+  transform: translateX(-50%);
+}
+
+.es-postcards div {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--e) * 0.375);
+  min-width: min(calc(var(--e) * 8.125), 26vw);
+  padding: calc(var(--e) * 0.375) calc(var(--e) * 0.5);
+  box-sizing: border-box;
+  color: #25324a;
+  background: #fbf6e8;
+  border: 4px solid;
+  box-shadow: 0 4px calc(var(--e) * 0.75) rgba(0, 0, 0, 0.45);
+  font-size: clamp(calc(var(--e) * 0.6875), 2.2vw, calc(var(--e) * 0.875));
+  font-weight: 800;
+  animation: es-postcard-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform: rotate(var(--tilt));
+}
+
+.es-postcards div .es-foot {
+  flex: none;
+  width: calc(var(--e) * 1.125);
+  height: calc(var(--e) * 1.375);
+  color: #3f77c4;
+}
+
+@keyframes es-postcard-in {
+  from {
+    opacity: 0;
+    transform: translateX(80vw) rotate(30deg);
+  }
+}
+
+.es-chain {
+  top: calc(var(--bar) + calc(var(--e) * 0.75));
+  left: 4%;
+  max-width: min(calc(var(--e) * 16.25), 42vw);
+  padding: calc(var(--e) * 0.5) calc(var(--e) * 0.75);
+  box-sizing: border-box;
+  color: #1d1b16;
+  background: #f4eddb;
+  border: 1px solid #b9ad8c;
+  box-shadow: 0 calc(var(--e) * 0.375) calc(var(--e) * 1.125) rgba(0, 0, 0, 0.5);
+  font-family: Georgia, serif;
+  transform: rotate(-2deg);
+}
+
+.es-chain b {
+  display: block;
+  margin-bottom: 2px;
+  border-bottom: 2px solid #1d1b16;
+  font-size: calc(var(--e) * 0.8125);
+  letter-spacing: 0.2em;
+}
+
+.es-chain ol {
+  margin: 4px 0 0;
+  padding-left: calc(var(--e) * 1.125);
+  font-size: calc(var(--e) * 0.8125);
+  line-height: 1.35;
+}
+
+.es-photo {
+  inset: var(--bar) 3vw;
+  border: calc(var(--e) * 0.75) solid #fff;
+  border-bottom-width: calc(var(--e) * 2.25);
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.15);
+  transition: opacity 0.4s 0.2s;
+}
+
+.es-flash {
+  position: absolute;
+  inset: -100vmax;
+  background: #fff;
+  opacity: 0;
+  animation: es-flash 1.1s 0.9s ease-out;
+}
+
+@keyframes es-flash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Short screens (a phone turned sideways): a tighter card and smaller extras, so nothing covers the picture or the card. */
+@media (max-height: 520px) {
+  .es-card {
+    padding: calc(var(--e) * 0.5) calc(var(--e) * 0.875) calc(var(--e) * 0.625);
+  }
+  .es-title {
+    margin-bottom: 4px;
+    font-size: calc(var(--e) * 1.375);
+  }
+  .es-lines p {
+    margin-bottom: 2px;
+    font-size: calc(var(--e) * 0.8125);
+  }
+  .es-card[data-card="poster"] .es-kicker {
+    margin: -8px -14px 4px;
+    padding: 2px calc(var(--e) * 0.875);
+  }
+  .es-certificate,
+  .es-corkboard,
+  .es-chain {
+    transform-origin: top left;
+    scale: 0.8;
+  }
+  .es-vs,
+  .es-plaque,
+  .es-postcards {
+    transform-origin: top center;
+    scale: 0.8;
+  }
+}
